@@ -34,6 +34,9 @@ LD = """<script type="application/ld+json">""" + json.dumps({
 }, ensure_ascii=False) + "</script>"
 
 
+SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Bright brick-red and yellow design, like a modern hospitality or restaurant site.">'
+
+
 def naira(n):
     return "₦" + f"{n:,}"
 
@@ -56,6 +59,7 @@ def head(t, page_title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title)}</title>
 <meta name="description" content="{e(desc)}">
+{SEARCH if page_title.startswith("Esteehi Lounge ·") else ""}
 <meta name="theme-color" content="#b8321f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
