@@ -1,0 +1,36 @@
+/* C · After Dark — nightlife, lit like the rooms: deep violet with hot pink */
+:root{color-scheme:dark;--bg:#13092b;--card:#1f1142;--ink:#f3eefe;--accent:#ff4f9a;--on-accent:#13092b;--lilac:#b9a3ff;
+  --line:rgba(185,163,255,.2);--line-strong:rgba(185,163,255,.4);--top-bg:rgba(19,9,43,.8);
+  --display:Unbounded,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--dw:800;--r:22px;--gap:16px}
+h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.03em;text-transform:none}
+h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.02em}
+.brand .b1{font-size:22px}
+.brand .b2{color:var(--lilac)}
+.btn{border-radius:999px}
+.hero{min-height:min(92vh,880px)}
+.hero::after,.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,9,43,.95) 0%,rgba(19,9,43,.6) 55%,rgba(19,9,43,.1))}
+.page-hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-copy,.page-hero .wrap{z-index:1}
+.hero h1{max-width:10em}
+.hero .open-now{padding:8px 14px;border-radius:999px;background:rgba(255,79,154,.15);border:1px solid rgba(255,79,154,.4)}
+.facts{background:var(--accent);color:var(--on-accent)}
+.facts b{color:var(--on-accent)}
+.facts span{opacity:1;font-weight:600}
+.exp{background:var(--card)}
+.exp img{aspect-ratio:16/10}
+.exp:hover{border-color:var(--accent)}
+.weekend{background:#0b0519}
+.week li{background:linear-gradient(var(--card),var(--card)) padding-box;border:1px solid var(--line)}
+.week .day{color:var(--lilac);font-size:18px}
+.week li:hover{border-color:var(--accent)}
+.strip img{border-radius:18px}
+.mini-room span:first-of-type{font-size:18px}
+.cta{background:var(--lilac);color:var(--on-accent)}
+.cta .btn{background:var(--bg);color:#fff;border-color:var(--bg)}
+.mcat>h2{border:0;color:var(--lilac)}
+.mgroup h3{font-family:var(--body);font-weight:700;font-size:15px;color:var(--accent)}
+.chips a{border-radius:999px}
+.room-body h2{font-size:30px}
+.kind{color:var(--lilac)}
+.price b{color:var(--accent);font-size:24px}
+.foot{background:#0b0519}
