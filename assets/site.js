@@ -23,7 +23,7 @@
   const fmt = x => { x %= 24; return x === 0 ? '12am' : x < 12 ? x + 'am' : x === 12 ? '12pm' : (x - 12) + 'pm'; };
   const closeAt = lateFromYesterday ? prev[1] : c;
   $$('[data-open-now]').forEach(el => {
-    el.textContent = isOpen ? `Open now until ${fmt(closeAt)}` : h < o ? `Opens today at ${fmt(o)}` : 'Closed now · opens 12pm';
+    el.textContent = isOpen ? `Lounge open now until ${fmt(closeAt)}` : h < o ? `Lounge opens today at ${fmt(o)} · hotel open 24/7` : 'Lounge closed · opens 12pm · hotel open 24/7';
     el.classList.toggle('is-open', isOpen);
   });
 
