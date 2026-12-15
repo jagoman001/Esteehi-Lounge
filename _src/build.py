@@ -13,7 +13,7 @@ import content as C
 ROOT = Path(__file__).parent.parent
 
 SITE = "https://esteehilounge.com.ng/"
-VERSION = "3"
+VERSION = "4"
 T = dict(
     fonts="family=Syne:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700",
     hero="exterior-1", tagline="Eat, drink, stay and play in Akute",
@@ -50,13 +50,12 @@ SIZES = json.loads((Path(__file__).parent / "img_sizes.json").read_text())
 
 
 def srcset(name):
-    w = SIZES[name][0]
-    small = f"assets/img/{name}-480.webp 480w, " if w > 520 else ""
-    return f"{small}assets/img/{name}.webp {w}w"
+    w, h, widths = SIZES[name]
+    return ", ".join([f"assets/img/{name}-{x}.webp {x}w" for x in widths] + [f"assets/img/{name}.webp {w}w"])
 
 
 def img(name, alt, cls="", eager=False, sizes="(max-width: 640px) 100vw, 33vw"):
-    w, h = SIZES[name]
+    w, h, _ = SIZES[name]
     c = f' class="{cls}"' if cls else ""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<picture><source type="image/webp" srcset="{srcset(name)}" sizes="{sizes}">'
@@ -152,7 +151,7 @@ def page_home(t):
 <section class="hero">
   {img(t['hero'], 'Esteehi Lounge', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 50vw')}
   <div class="wrap hero-copy">
-    {open_badge()}
+    <p class="open-now is-open">Open 24/7</p>
     <h1>{t['tagline']}</h1>
     <p class="lead">{t['lead']}</p>
     <div class="ctas"><a class="btn" href="rooms.html">Book a room</a><a class="btn ghost" href="menu.html">See the menu</a></div>
