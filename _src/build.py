@@ -16,7 +16,7 @@ SITE = "https://esteehilounge.com.ng/"
 VERSION = "4"
 T = dict(
     fonts="family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700",
-    hero="dad-4", tagline="Akute's after-hours address",
+    hero="bar-1", tagline="Akute's after-hours address",
     lead="Football on the big screens, a DJ every weekend, and a hotel that never closes. Rooms from ₦20,000 a night.",
 )
 
@@ -39,7 +39,7 @@ LD = """<script type="application/ld+json">""" + json.dumps({"@context": "https:
 ]}, ensure_ascii=False) + "</script>"
 
 
-SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Dark violet and hot pink nightlife design, like a modern lounge, club or boutique hotel site.">'
+SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Dark violet and champagne gold nightlife design, like a modern lounge, club or boutique hotel site.">'
 
 
 def naira(n):
