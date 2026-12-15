@@ -2,7 +2,7 @@
 
     python3 _src/build.py
 
-All text, prices and rooms come from content.py. Styles: assets/base.css + assets/style.css.
+All text, prices and rooms come from content.py. Styles: _src/base.css + _src/style.css, combined into assets/site.css.
 """
 import json
 from html import escape as e
@@ -13,8 +13,9 @@ import content as C
 ROOT = Path(__file__).parent.parent
 
 SITE = "https://esteehilounge.com.ng/"
+VERSION = "2"
 T = dict(
-    fonts="family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700",
+    fonts="family=Syne:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700",
     hero="exterior-1", tagline="Eat, drink, stay and play in Akute",
     lead="Esteehi is a bar, canteen, hotel and night club in one brick building off Ijoko Road. Come for lunch, stay for the match.",
 )
@@ -41,17 +42,28 @@ def naira(n):
     return "₦" + f"{n:,}"
 
 
-def img(name, alt, cls="", eager=False):
-    load = "eager" if eager else "lazy"
+SIZES = json.loads((Path(__file__).parent / "img_sizes.json").read_text())
+
+
+def srcset(name):
+    w = SIZES[name][0]
+    small = f"assets/img/{name}-480.webp 480w, " if w > 520 else ""
+    return f"{small}assets/img/{name}.webp {w}w"
+
+
+def img(name, alt, cls="", eager=False, sizes="(max-width: 640px) 100vw, 33vw"):
+    w, h = SIZES[name]
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="assets/img/{name}.jpg" alt="{e(alt)}" loading="{load}" decoding="async">'
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<picture><source type="image/webp" srcset="{srcset(name)}" sizes="{sizes}">'
+            f'<img{c} src="assets/img/{name}.jpg" width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async"></picture>')
 
 
 def wa(text):
     return f"https://wa.me/{C.WHATSAPP}?text={quote(text)}"
 
 
-def head(t, page_title, desc):
+def head(t, page_title, desc, hero):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,8 +82,8 @@ def head(t, page_title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{t['fonts']}&display=swap">
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset(hero)}" imagesizes="(max-width: 820px) 100vw, 50vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v={VERSION}">
 {LD if page_title.startswith("Esteehi Lounge ·") else ""}
 </head>
 """
@@ -107,7 +119,7 @@ def footer(t):
   </div>
   <div class="wrap foot-base"><span>© <span data-year>2026</span> Esteehi Lounge</span><nav>{links}</nav></div>
 </footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v={VERSION}" defer></script>
 </body>
 </html>
 """
@@ -129,12 +141,12 @@ def page_home(t):
         f"""<a class="mini-room" href="rooms.html#{k}">{img(f'{k}-{cov}', name + ' room')}<span>{name}</span><span>{naira(p)}</span></a>"""
         for k, name, p, kind, note, n, cov in C.ROOMS[:3]
     )
-    gal = "".join(img(p, "Inside Esteehi Lounge") for p in C.BAR_PHOTOS)
+    gal = "".join(img(p, "Inside Esteehi Lounge", sizes="420px") for p in C.BAR_PHOTOS)
     return f"""<body class="home">
 {header('index.html')}
 <main>
 <section class="hero">
-  {img(t['hero'], 'Esteehi Lounge', 'hero-img', eager=True)}
+  {img(t['hero'], 'Esteehi Lounge', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 50vw')}
   <div class="wrap hero-copy">
     {open_badge()}
     <h1>{t['tagline']}</h1>
@@ -207,7 +219,7 @@ def page_menu(t):
 {header('menu.html')}
 <main>
 <section class="page-hero">
-  {img('bar-5', 'The bar shelf at Esteehi Lounge', 'hero-img', eager=True)}
+  {img('bar-5', 'The bar shelf at Esteehi Lounge', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 42vw')}
   <div class="wrap"><h1>Menu & prices</h1><p class="lead">Drinks from the bar and food from our kitchen, served all day.</p></div>
 </section>
 <div class="chips-bar"><div class="wrap chips-in">
@@ -247,7 +259,7 @@ def page_rooms(t):
 {header('rooms.html')}
 <main>
 <section class="page-hero">
-  {img('duke-5', 'The Duke room', 'hero-img', eager=True)}
+  {img('duke-5', 'The Duke room', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 42vw')}
   <div class="wrap"><h1>Rest in comfort</h1><p class="lead">Six single rooms, each with air conditioning and a TV, a few steps from the bar and kitchen.</p></div>
 </section>
 <div class="wrap">
@@ -278,7 +290,7 @@ def page_visit(t):
 {header('visit.html')}
 <main>
 <section class="page-hero">
-  {img('exterior-2', 'Esteehi Lounge from the street', 'hero-img', eager=True)}
+  {img('exterior-2', 'Esteehi Lounge from the street', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 42vw')}
   <div class="wrap"><h1>Come and see us</h1><p class="lead">Off Ijoko Road at Tipper Garage, Akute.</p></div>
 </section>
 <div class="wrap visit-grid">
@@ -306,15 +318,24 @@ def page_visit(t):
 {footer(t)}"""
 
 
+def bundle_css():
+    import re
+    css = "\n".join((Path(__file__).parent / f).read_text() for f in ("base.css", "style.css"))
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s*\n\s*", "\n", css).strip()
+    (ROOT / "assets" / "site.css").write_text(css + "\npicture{display:contents}\n", encoding="utf-8")
+
+
 def build():
+    bundle_css()
     pages = {
-        "index.html": ("Esteehi Lounge · Bar, kitchen, hotel & night club in Akute", T["lead"], page_home),
-        "menu.html": ("Menu & prices · Esteehi Lounge", "Drinks and Nigerian food menu with prices at Esteehi Lounge, Akute.", page_menu),
-        "rooms.html": ("Rooms · Esteehi Lounge", "Six single rooms from ₦20,000 a night at Esteehi Lounge, Akute, Lagos.", page_rooms),
-        "visit.html": ("Visit & catering · Esteehi Lounge", "Address, opening hours, phone numbers and outdoor catering.", page_visit),
+        "index.html": ("Esteehi Lounge · Bar, kitchen, hotel & night club in Akute", T["lead"], page_home, T["hero"]),
+        "menu.html": ("Menu & prices · Esteehi Lounge", "Drinks and Nigerian food menu with prices at Esteehi Lounge, Akute.", page_menu, "bar-5"),
+        "rooms.html": ("Rooms · Esteehi Lounge", "Six single rooms from ₦20,000 a night at Esteehi Lounge, Akute, Lagos.", page_rooms, "duke-5"),
+        "visit.html": ("Visit & catering · Esteehi Lounge", "Address, opening hours, phone numbers and outdoor catering.", page_visit, "exterior-2"),
     }
-    for fname, (title, desc, fn) in pages.items():
-        (ROOT / fname).write_text(head(T, title, desc) + fn(T), encoding="utf-8")
+    for fname, (title, desc, fn, hero) in pages.items():
+        (ROOT / fname).write_text(head(T, title, desc, hero) + fn(T), encoding="utf-8")
     print("built", ", ".join(pages))
 
 
