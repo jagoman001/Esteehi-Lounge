@@ -15,9 +15,9 @@ ROOT = Path(__file__).parent.parent
 SITE = "https://esteehilounge.com.ng/"
 VERSION = "4"
 T = dict(
-    fonts="family=Syne:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700",
-    hero="exterior-1", tagline="Eat, drink, stay and play in Akute",
-    lead="Esteehi is a bar, canteen, hotel and night club in one brick building off Ijoko Road. Come for lunch, stay for the match.",
+    fonts="family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700",
+    hero="dad-4", tagline="Akute's after-hours address",
+    lead="Football on the big screens, a DJ every weekend, and a hotel that never closes. Rooms from ₦20,000 a night.",
 )
 
 PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("rooms.html", "Stay"), ("visit.html", "Visit")]
@@ -39,7 +39,7 @@ LD = """<script type="application/ld+json">""" + json.dumps({"@context": "https:
 ]}, ensure_ascii=False) + "</script>"
 
 
-SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Bright brick-red and yellow design, like a modern hospitality or restaurant site.">'
+SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Dark violet and hot pink nightlife design, like a modern lounge, club or boutique hotel site.">'
 
 
 def naira(n):
@@ -75,7 +75,7 @@ def head(t, page_title, desc, hero):
 <title>{e(page_title)}</title>
 <meta name="description" content="{e(desc)}">
 {SEARCH if page_title.startswith("Esteehi Lounge ·") else ""}
-<meta name="theme-color" content="#b8321f">
+<meta name="theme-color" content="#13092b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Esteehi Lounge">
