@@ -7,12 +7,13 @@ MAPS_GOOGLE = "https://maps.google.com/?q=1+Tony+Efe+Close+Off+Ijoko+Road+Akute+
 MAPS_APPLE = "https://maps.apple.com/p/RqoD2tmIZmFX41"
 
 # day index: 0=Mon ... 6=Sun ; hours as (open, close) 24h, close past midnight = +24
+# Lounge, bar and kitchen hours. The hotel is open 24/7.
 HOURS = [("Mon – Thu", "12pm – 12am"), ("Fri – Sat", "12pm – 3am"), ("Sunday", "12pm – 11pm")]
 
 EXPERIENCES = [
     ("Bar", "Premium wines, whiskeys, gins, vodka, bitters, cold beers and soft drinks.", "bar-4", "menu.html#drinks"),
     ("Canteen", "Authentic Nigerian dishes: jollof, ofada, soups, swallow and pepper soup, made fresh daily.", "bar-2", "menu.html#food"),
-    ("Hotel", "Six single rooms, from the Duchess to the Duke, from ₦20,000 a night.", "duke-5", "rooms.html"),
+    ("Hotel", "Six single rooms, open 24/7, from the Duchess to the Duke. From ₦20,000 a night.", "duke-5", "rooms.html"),
     ("Night club", "A DJ every weekend, plus live football on the screens.", "bar-1", "#weekend"),
     ("Hookah lounge", "Premium shisha sessions in assorted flavours, made for slow evenings.", "bar-3", "visit.html"),
     ("Snooker", "A full-size table under the TV. Play, relax and compete with friends.", "snooker-1", "#snooker"),

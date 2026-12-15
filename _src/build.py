@@ -13,7 +13,7 @@ import content as C
 ROOT = Path(__file__).parent.parent
 
 SITE = "https://esteehilounge.com.ng/"
-VERSION = "2"
+VERSION = "3"
 T = dict(
     fonts="family=Syne:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700",
     hero="exterior-1", tagline="Eat, drink, stay and play in Akute",
@@ -23,16 +23,20 @@ T = dict(
 PAGES = [("index.html", "Home"), ("menu.html", "Menu"), ("rooms.html", "Stay"), ("visit.html", "Visit")]
 
 
-LD = """<script type="application/ld+json">""" + json.dumps({
-    "@context": "https://schema.org", "@type": ["BarOrPub", "Hotel"], "name": "Esteehi Lounge", "url": SITE,
-    "image": SITE + "assets/img/exterior-1.jpg", "telephone": C.PHONES[0][1], "priceRange": "₦₦",
-    "address": {"@type": "PostalAddress", "streetAddress": "1, Tony Efe Close, Off Ijoko Road, Tipper Garage",
-                "addressLocality": "Akute", "addressRegion": "Lagos State", "addressCountry": "NG"},
-    "openingHoursSpecification": [
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "12:00", "closes": "23:59"},
+_ADDR = {"@type": "PostalAddress", "streetAddress": "1, Tony Efe Close, Off Ijoko Road, Tipper Garage",
+         "addressLocality": "Akute", "addressRegion": "Lagos State", "addressCountry": "NG"}
+_ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+LD = """<script type="application/ld+json">""" + json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "BarOrPub", "name": "Esteehi Lounge", "url": SITE, "image": SITE + "assets/img/exterior-1.jpg",
+     "telephone": C.PHONES[0][1], "address": _ADDR, "servesCuisine": "Nigerian",
+     "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": _ALL_DAYS[:4], "opens": "12:00", "closes": "23:59"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "03:00"},
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "23:00"}],
-}, ensure_ascii=False) + "</script>"
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "23:00"}]},
+    {"@type": "Hotel", "name": "Esteehi Lounge Hotel", "url": SITE + "rooms.html", "image": SITE + "assets/img/duke-5.jpg",
+     "telephone": C.PHONES[0][1], "address": _ADDR, "priceRange": "₦20,000 – ₦30,000 per night",
+     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": _ALL_DAYS, "opens": "00:00", "closes": "23:59"}]},
+]}, ensure_ascii=False) + "</script>"
 
 
 SEARCH = '<meta name="claude:search" content="Four-page website for Esteehi Lounge, a bar, canteen, hotel and night club in Akute, Lagos. Visitors browse the menu with prices, view and book six rooms, and find hours and directions. Bright brick-red and yellow design, like a modern hospitality or restaurant site.">'
@@ -115,7 +119,7 @@ def footer(t):
     </div>
     <div><h4>Find us</h4><p>{'<br>'.join(C.ADDRESS)}</p></div>
     <div><h4>Call or WhatsApp</h4><p class="col">{phones}</p></div>
-    <div><h4>Hours</h4><ul class="hours">{hours}</ul></div>
+    <div><h4>Hours</h4><ul class="hours"><li><span>Hotel</span><span>Open 24/7</span></li><li class="lab">Lounge, bar & kitchen</li>{hours}</ul></div>
   </div>
   <div class="wrap foot-base"><span>© <span data-year>2026</span> Esteehi Lounge</span><nav>{links}</nav></div>
 </footer>
@@ -158,7 +162,7 @@ def page_home(t):
 <section class="facts">
   <div class="wrap facts-in">
     <div><b>7</b><span>experiences under one roof</span></div>
-    <div><b>6</b><span>rooms from ₦20,000 a night</span></div>
+    <div><b>24/7</b><span>hotel, rooms from ₦20,000 a night</span></div>
     <div><b>3am</b><span>last call, Friday and Saturday</span></div>
   </div>
 </section>
@@ -260,10 +264,10 @@ def page_rooms(t):
 <main>
 <section class="page-hero">
   {img('duke-5', 'The Duke room', 'hero-img', eager=True, sizes='(max-width: 820px) 100vw, 42vw')}
-  <div class="wrap"><h1>Rest in comfort</h1><p class="lead">Six single rooms, each with air conditioning and a TV, a few steps from the bar and kitchen.</p></div>
+  <div class="wrap"><h1>Rest in comfort</h1><p class="lead">Six single rooms, open 24 hours a day, every day. Each has air conditioning and a TV.</p></div>
 </section>
 <div class="wrap">
-  <ul class="amen"><li>Air conditioning</li><li>Smart TV</li><li>Single rooms</li><li>Bar and kitchen on site</li></ul>
+  <ul class="amen"><li>Open 24/7</li><li>Air conditioning</li><li>Smart TV</li><li>Single rooms</li><li>Bar and kitchen on site</li></ul>
   <div class="rooms">{''.join(cards)}</div>
 </div>
 <section class="band book" id="book">
@@ -298,7 +302,7 @@ def page_visit(t):
     <p class="links"><a class="btn small" href="{C.MAPS_GOOGLE}">Google Maps</a><a class="btn small ghost" href="{C.MAPS_APPLE}">Apple Maps</a></p></div>
   <div class="card"><h2>Call or WhatsApp</h2><p class="col big">{phones}</p>
     <p class="links"><a class="btn small" href="https://wa.me/{C.WHATSAPP}">Chat on WhatsApp</a></p></div>
-  <div class="card"><h2>Opening hours</h2>{open_badge()}<ul class="hours">{hours}</ul></div>
+  <div class="card"><h2>Opening hours</h2><p class="open-now is-open">Hotel open 24 hours, every day</p><h3 class="sub">Lounge, bar & kitchen</h3>{open_badge()}<ul class="hours">{hours}</ul></div>
 </div>
 <section class="band book" id="catering">
   <div class="wrap book-in">
