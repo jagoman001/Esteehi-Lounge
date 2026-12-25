@@ -4,8 +4,6 @@
   --display:Unbounded,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--dw:800;--r:22px;--gap:16px}
 h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.03em;text-transform:none}
 h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.02em}
-.brand .b1{font-size:22px}
-.brand .b2{color:var(--lilac)}
 .btn{border-radius:999px}
 .hero{min-height:min(92vh,880px)}
 .hero::after,.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,9,43,.95) 0%,rgba(19,9,43,.6) 55%,rgba(19,9,43,.1))}

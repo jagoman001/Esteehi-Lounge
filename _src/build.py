@@ -13,7 +13,7 @@ import content as C
 ROOT = Path(__file__).parent.parent
 
 SITE = "https://esteehilounge.com.ng/"
-VERSION = "4"
+VERSION = "5"
 T = dict(
     fonts="family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700",
     hero="bar-1", tagline="Akute's after-hours address",
@@ -27,7 +27,7 @@ _ADDR = {"@type": "PostalAddress", "streetAddress": "1, Tony Efe Close, Off Ijok
          "addressLocality": "Akute", "addressRegion": "Lagos State", "addressCountry": "NG"}
 _ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 LD = """<script type="application/ld+json">""" + json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "BarOrPub", "name": "Esteehi Lounge", "url": SITE, "image": SITE + "assets/img/exterior-1.jpg",
+    {"@type": "BarOrPub", "name": "Esteehi Lounge", "url": SITE, "logo": SITE + "assets/og-image.jpg", "image": SITE + "assets/img/exterior-1.jpg",
      "telephone": C.PHONES[0][1], "address": _ADDR, "servesCuisine": "Nigerian",
      "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": _ALL_DAYS[:4], "opens": "12:00", "closes": "23:59"},
@@ -76,12 +76,16 @@ def head(t, page_title, desc, hero):
 <meta name="description" content="{e(desc)}">
 {SEARCH if page_title.startswith("Esteehi Lounge ·") else ""}
 <meta name="theme-color" content="#13092b">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v={VERSION}" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v={VERSION}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v={VERSION}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Esteehi Lounge">
 <meta property="og:title" content="{e(page_title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}assets/img/exterior-1.jpg">
+<meta property="og:image" content="{SITE}assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{t['fonts']}&display=swap">
@@ -98,7 +102,7 @@ def header(current):
     )
     return f"""<header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html" aria-label="Esteehi Lounge home"><span class="b1">Esteehi</span><span class="b2">Lounge</span></a>
+    <a class="brand" href="index.html"><img src="assets/logo-h.svg" width="412" height="144" alt="Esteehi Lounge, home"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">{links}<a class="btn small" href="{wa('Hello Esteehi Lounge, I would like to make a reservation.')}">Reserve</a></nav>
   </div>
@@ -113,7 +117,7 @@ def footer(t):
     return f"""<footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="index.html"><span class="b1">Esteehi</span><span class="b2">Lounge</span></a>
+      <a class="brand stacked" href="index.html"><img src="assets/logo-stacked.svg" width="330" height="500" alt="Esteehi Lounge"></a>
       <p>A place where comfort meets pleasure.</p>
     </div>
     <div><h4>Find us</h4><p>{'<br>'.join(C.ADDRESS)}</p></div>
